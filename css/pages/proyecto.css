@@ -142,7 +142,8 @@
 
   /* Paleta: carrusel con scroll-snap en mobile, 4 columnas en desktop */
   .pr-paleta {
-    @apply -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1;
+    /* scroll-px-5: el imán del snap respeta el mismo margen de 20 px, si no el primer color queda pegado al borde */
+    @apply -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1;
     scrollbar-width: none;
   }
   .pr-paleta::-webkit-scrollbar { display: none; }
