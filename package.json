@@ -1,0 +1,14 @@
+{
+  "name": "jhers-creative-sitio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sitio web de Jhers Creative: HTML, CSS, JavaScript y Tailwind CSS (compilado con Tailwind CLI).",
+  "scripts": {
+    "css": "tailwindcss -i css/input.css -o css/styles.css --minify",
+    "css:watch": "tailwindcss -i css/input.css -o css/styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
