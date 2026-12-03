@@ -9,6 +9,11 @@
   .pr-caso { --pr-radio: 8px 24px 8px 24px; --pr-chip-radio: 4px 16px 4px 16px; }
   html.pr-sin-scroll { overflow: hidden; }
 
+  /* H01: mientras JavaScript arma el caso, el contenedor reserva una pantalla completa
+     del color del hero. Así la sección de contacto y el pie no se pintan arriba para
+     luego saltar hacia abajo (era el CLS 1 de Lighthouse). */
+  .pr-caso[aria-busy="true"] { @apply bg-ink; min-height: 100vh; min-height: 100svh; }
+
   /* Colores propios de la marca Mil deseos (no existen como tokens del sistema) */
   .pr-caso {
     --md-rosa: #b58f83;
