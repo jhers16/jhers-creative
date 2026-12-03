@@ -48,18 +48,18 @@ function tarjeta(item) {
 /* --------------------------------------------------------------------------
    Hero (común a todos los proyectos)
    -------------------------------------------------------------------------- */
-function hero({ proyecto, caso, numero, total, portada }) {
+function hero({ proyecto, caso, breve, numero, total, portada }) {
   const categoria = caso?.categoria || proyecto.categoriaLabel;
-  const lede = caso?.lede || proyecto.resumen || `${proyecto.categoriaLabel} · ${proyecto.anio}`;
+  const lede = caso?.lede || breve?.lede || proyecto.resumen || `${proyecto.categoriaLabel} · ${proyecto.anio}`;
   const meta = caso
     ? `${categoria} · ${proyecto.anio} · Lectura ${caso.lectura}`
     : `${categoria} · ${proyecto.anio}`;
-  const ficha = caso?.ficha || [
+  const ficha = caso?.ficha || breve?.ficha || [
     { etiqueta: 'Cliente', valor: proyecto.nombre },
     { etiqueta: 'Año', valor: String(proyecto.anio) },
     { etiqueta: 'Categoría', valor: proyecto.categoriaLabel },
   ];
-  const destino = caso ? `#${caso.capitulos[0].id}` : '#resumen';
+  const destino = caso ? `#${caso.capitulos[0].id}` : breve ? '#marca' : '#resumen';
 
   return `
   <section class="pr-hero on-dark" aria-labelledby="pr-titulo">
@@ -283,7 +283,7 @@ function solucion({ caso }) {
       <div class="pr-bloque">
         <div class="pr-bloque__head pr-bloque__head--base">
           <h3 class="pr-bloque__h3">Tipografía</h3>
-          <p class="pr-bloque__nota pr-solo-lg">${esc(s.notaTipografia)}</p>
+          ${s.notaTipografia ? `<p class="pr-bloque__nota pr-solo-lg">${esc(s.notaTipografia)}</p>` : ''}
         </div>
         <ul class="pr-tipos">
           ${s.tipografias
@@ -304,7 +304,7 @@ function solucion({ caso }) {
             )
             .join('')}
         </ul>
-        <p class="pr-bloque__nota pr-solo-movil">${esc(s.notaTipografia)}</p>
+        ${s.notaTipografia ? `<p class="pr-bloque__nota pr-solo-movil">${esc(s.notaTipografia)}</p>` : ''}
       </div>
     </div>
   </section>`;
@@ -399,6 +399,122 @@ function resultado({ caso }) {
           </ol>
         </div>
         <img class="pr-resultado__hoja pr-solo-movil" src="img/brand/elemento-hoja.svg" alt="" width="44" height="44" />
+      </div>
+    </div>
+  </section>`;
+}
+
+/* --------------------------------------------------------------------------
+   Caso breve (hallazgo H18): 3 capítulos con las piezas finales del proyecto.
+   Reutiliza las clases del caso completo para mantener el mismo diseño.
+   -------------------------------------------------------------------------- */
+function paletaLista(paleta) {
+  return `
+        <ul class="pr-paleta" aria-label="Colores de la marca">
+          ${paleta
+            .map(
+              (c) => `
+            <li>
+              <button class="pr-color" type="button" data-copiar-hex="${esc(c.hex)}">
+                <span class="pr-color__muestra${c.borde ? ' pr-color__muestra--borde' : ''}" style="--muestra: ${esc(c.hex)}" aria-hidden="true"></span>
+                <span class="pr-color__info">
+                  <span class="pr-color__nombre">${esc(c.nombre)}</span>
+                  <span class="pr-color__hex accent-label font-normal">
+                    ${esc(c.hex)}
+                    <img src="img/icons/copy-muted-dark.svg" alt="" width="20" height="20" />
+                  </span>
+                </span>
+                <span class="visually-hidden">— copiar código HEX</span>
+              </button>
+            </li>`,
+            )
+            .join('')}
+        </ul>`;
+}
+
+function breve({ proyecto, breve: b }) {
+  const m = b.marca;
+  const s = b.sistema;
+  const e = b.entregables;
+  const lista = (items, cls) =>
+    items
+      .map(
+        (c) => `
+              <div class="${cls}__item">
+                <dt class="eyebrow${cls === 'pr-claves' ? ' text-muted' : ''}">${esc(c.etiqueta)}</dt>
+                <dd>${esc(c.valor)}</dd>
+              </div>`,
+      )
+      .join('');
+
+  return `
+  <section class="pr-cap pr-marca" id="marca" aria-labelledby="marca-titulo">
+    <div class="pr-cap__inner">
+      ${etiqueta('marca', '(01) La marca')}
+      <div class="pr-grid">
+        <div class="pr-marca__texto">
+          <p class="pr-enunciado">${esc(m.titulo)}</p>
+          <p class="pr-cuerpo">${esc(m.texto)}</p>
+          <dl class="pr-claves">${lista(m.claves, 'pr-claves')}</dl>
+        </div>
+        <div class="pr-media pr-marca__media">${img(m.imagen, { cls: 'pr-media__img' }).replace(
+          '<img ',
+          `<img style="object-position: ${esc(m.imagen.posicion || '50% 50%')}" `,
+        )}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-cap pr-solucion pr-breve__sistema" id="sistema" aria-labelledby="sistema-titulo">
+    <div class="pr-cap__inner">
+      ${etiqueta('sistema', '(02) Sistema visual')}
+      <div class="pr-grid">
+        <div class="pr-breve__idea">
+          <p class="eyebrow text-muted">${esc(s.etiqueta)}</p>
+          <h3 class="pr-solucion__h3">${esc(s.titulo)}</h3>
+          <p class="pr-cuerpo">${esc(s.texto)}</p>
+        </div>
+        <dl class="pr-decisiones pr-breve__decisiones">${lista(s.decisiones, 'pr-decisiones')}</dl>
+      </div>
+      <div class="pr-bloque">
+        <div class="pr-bloque__head">
+          <h3 class="pr-bloque__h3">Paleta de color</h3>
+          <p class="pr-bloque__nota pr-solo-lg">Haz clic en un color para copiar su HEX</p>
+        </div>
+        ${paletaLista(s.paleta)}
+        <p class="pr-bloque__nota pr-solo-movil">Toca un color para copiar su HEX</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pr-cap pr-resultado" id="entregables" aria-labelledby="entregables-cap-titulo">
+    <div class="pr-cap__inner">
+      ${etiqueta('entregables-cap', '(03) Entregables')}
+      <div class="pr-grid">
+        <div class="pr-resultado__texto">
+          <p class="pr-enunciado">${esc(e.titulo)}</p>
+          <div class="pr-breve__acciones">
+            <a class="btn btn-lg btn-inverse" href="contacto.html">
+              Cuéntanos tu proyecto
+              <img src="img/icons/arrow-right-light.svg" alt="" width="20" height="20" />
+            </a>
+            <a class="btn btn-lg btn-outline-dark" href="proyectos.html">
+              Ver todos los proyectos
+              <img src="img/icons/arrow-right-dark.svg" alt="" width="20" height="20" />
+            </a>
+          </div>
+        </div>
+        <div class="pr-entregables">
+          <h3 class="eyebrow text-muted" id="entregables-titulo">Entregables · ${esc(proyecto.nombre)}</h3>
+          <ol class="pr-entregables__lista" aria-labelledby="entregables-titulo">
+            ${e.lista
+              .map(
+                (x, i) => `
+              <li><span class="pr-entregables__num accent-label font-normal" aria-hidden="true">${dos(i + 1)}</span><span>${esc(x)}</span></li>`,
+              )
+              .join('')}
+          </ol>
+        </div>
       </div>
     </div>
   </section>`;
@@ -578,5 +694,5 @@ function toastColor() {
   </div>`;
 }
 
-  Object.assign(window.JC, { esc, dos, img, tarjeta, hero, indice, marca, reto, solucion, galeria, resultado, resumen, vecinos, noEncontrado, lightbox, toastColor });
+  Object.assign(window.JC, { esc, dos, img, tarjeta, hero, indice, marca, reto, solucion, galeria, resultado, breve, resumen, vecinos, noEncontrado, lightbox, toastColor });
 })();
