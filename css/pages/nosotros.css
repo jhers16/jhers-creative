@@ -1,0 +1,484 @@
+/* ==========================================================================
+   Página: Nosotros
+   Layout propio con Flexbox y CSS Grid, valores tomados de los tokens de
+   @theme (via @apply o var(--color-*)). Mobile primero; el diseño desktop del
+   prototipo se aplica desde 1024px (lg).
+   ========================================================================== */
+
+@layer components {
+  /* ======================================================================
+     0. ESTRUCTURA COMÚN DE SECCIÓN
+     ====================================================================== */
+  .nos-section { @apply py-20 lg:py-[140px]; }
+  .nos-section__inner { @apply flex flex-col gap-10 lg:gap-16; }
+
+  /* Bloque de dos columnas: frase grande a la izquierda, texto a la derecha */
+  .nos-split {
+    @apply flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12;
+  }
+  .nos-split__title { @apply lg:max-w-[628px]; }
+  .nos-split__title--wide { @apply lg:max-w-[736px]; }
+  .nos-split__text { @apply lg:max-w-[410px] lg:flex-[0_1_410px]; }
+
+  /* Sin barra de scroll visible en carruseles horizontales */
+  .nos-mosaic,
+  .nos-index__pills,
+  .nos-timeline__track {
+    scrollbar-width: none;
+  }
+  .nos-mosaic::-webkit-scrollbar,
+  .nos-index__pills::-webkit-scrollbar,
+  .nos-timeline__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ======================================================================
+     1. INTRO — título, mosaico, manifiesto e índice
+     El header es absoluto y blanco: el fondo oscuro y el padding superior
+     dejan espacio para él (64px mobile / 96px desktop + aire).
+     ====================================================================== */
+  .nos-intro {
+    @apply flex flex-col gap-10 bg-ink pt-[104px] pb-20 text-feature
+      lg:gap-16 lg:pt-[168px] lg:pb-[140px];
+  }
+  .nos-intro__head { @apply flex flex-col gap-8 lg:gap-12; }
+  .nos-intro__title-row {
+    @apply flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-12;
+  }
+  .nos-intro__title { @apply lg:max-w-[900px]; }
+  .nos-intro__accent { @apply flex shrink-0 items-end gap-4 lg:gap-7 lg:pb-[18px]; }
+  .nos-intro__hoja { @apply size-11 lg:size-24; }
+  .nos-intro__ese { @apply h-7 w-[49.66px] lg:h-[62px] lg:w-[110px]; }
+
+  /* Mosaico: carrusel con scroll-snap en mobile; fila escalonada a sangre
+     en desktop (los anchos se reparten con flex-grow proporcional). */
+  .nos-mosaic {
+    @apply flex snap-x snap-mandatory scroll-px-5 items-end gap-2 overflow-x-auto px-5;
+  }
+  .nos-mosaic__item { @apply shrink-0 snap-start; }
+  .nos-mosaic__item--1 { @apply h-[300px] w-[250px]; }
+  .nos-mosaic__item--2 { @apply h-[340px] w-[180px]; }
+  .nos-mosaic__item--3 { @apply h-[260px] w-[180px]; }
+  .nos-mosaic__item--4 { @apply hidden; }
+
+  @media (width >= 64rem) {
+    .nos-mosaic {
+      @apply mx-auto w-full max-w-[1440px] gap-3 overflow-visible px-3;
+    }
+    .nos-mosaic__item { @apply block h-auto w-auto min-w-0 shrink; flex-basis: 0; }
+    .nos-mosaic__item--1 { flex-grow: 560; aspect-ratio: 560 / 440; }
+    .nos-mosaic__item--2 { flex-grow: 300; aspect-ratio: 300 / 560; }
+    .nos-mosaic__item--3 { flex-grow: 280; aspect-ratio: 280 / 380; }
+    .nos-mosaic__item--4 { flex-grow: 240; aspect-ratio: 240 / 480; }
+  }
+
+  .nos-cover {
+    @apply relative isolate flex h-full w-full flex-col items-start justify-end overflow-hidden
+      bg-white/5 p-2.5 lg:p-4;
+    border-radius: 6px 24px 6px 24px; /* tl tr br bl */
+  }
+  .nos-cover__img {
+    @apply absolute inset-0 -z-10 size-full object-cover
+      transition-transform duration-700 ease-out-soft;
+  }
+  .nos-cover:hover .nos-cover__img,
+  .nos-cover:focus-visible .nos-cover__img {
+    transform: scale(1.04);
+  }
+  .nos-cover__tag {
+    @apply flex items-center gap-2 bg-ink px-2.5 py-1.5 whitespace-nowrap backdrop-blur-[6px] lg:px-3.5 lg:py-2;
+    border-radius: 4px 10px 4px 10px;
+  }
+  .nos-cover__cat { @apply hidden xl:inline; }
+
+  @media (width >= 64rem) {
+    .nos-cover { border-radius: 8px 32px 8px 32px; }
+    .nos-cover__tag { border-radius: 4px 12px 4px 12px; }
+  }
+
+  /* Manifiesto */
+  .nos-manifesto { @apply flex flex-col gap-3 lg:flex-row lg:gap-6; }
+  .nos-manifesto__aside { @apply flex flex-col gap-4 lg:w-[302px] lg:shrink-0 lg:pt-3.5; }
+  .nos-manifesto__help { @apply hidden lg:block lg:max-w-[220px]; }
+  .nos-manifesto__text { @apply text-feature lg:max-w-[954px]; }
+
+  /* Estado de cada palabra (solo cuando el JS divide el texto) */
+  .nos-reveal__word { @apply text-white/50 transition-colors duration-300; }
+  .nos-reveal__word.is-current { @apply text-white/70; }
+  .nos-reveal__word.is-revealed { @apply text-feature; }
+
+  /* Índice "En esta página" */
+  .nos-index { @apply flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6; }
+  .nos-index__nav { @apply flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center lg:gap-4; }
+  .nos-index__pills { @apply -mx-5 flex gap-2 overflow-x-auto px-5 py-1 lg:mx-0 lg:px-0; }
+  .nos-index__hint { @apply hidden shrink-0 items-center gap-2 lg:flex; }
+
+  .nos-pill {
+    @apply inline-flex items-center rounded-pill border border-white/40 px-4 py-2
+      font-body text-body-sm font-medium whitespace-nowrap text-feature
+      transition-[background-color,color,border-color] duration-200 ease-out-soft;
+  }
+  .nos-pill:hover { @apply border-white/80; }
+  .nos-pill[aria-current] { @apply border-feature bg-feature text-ink; }
+  .nos-pill:focus-visible { outline-offset: 2px; }
+
+  /* ======================================================================
+     2. HISTORIA — Cómo nace JHERS CREATIVE
+     ====================================================================== */
+  .nos-historia__grid {
+    @apply flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12;
+  }
+  .nos-historia__team { @apply flex flex-col gap-6 lg:flex-[0_1_628px]; }
+  .nos-historia__story { @apply flex flex-col gap-6 lg:flex-[0_1_520px] lg:gap-7; }
+  .nos-historia__body { @apply flex flex-col gap-4 lg:gap-7; }
+
+  .nos-team { @apply flex items-start gap-4 lg:gap-6; }
+  .nos-portrait { @apply flex min-w-0 flex-1 flex-col gap-3 lg:gap-4; }
+  .nos-portrait--offset { @apply pt-10 lg:pt-[72px]; }
+  .nos-portrait__caption { @apply flex flex-col gap-0.5; }
+
+  .nos-portrait__photo {
+    @apply relative h-[220px] overflow-hidden;
+    border-radius: 6px 28px 6px 28px;
+  }
+  .nos-portrait__photo--jhers { @apply bg-feature; }
+  .nos-portrait__photo--andeck { @apply bg-secondary; }
+  .nos-portrait__shape { @apply absolute max-w-none; }
+  .nos-portrait__shape--hoja { @apply top-[100px] left-10 size-[150px]; }
+  .nos-portrait__shape--eslabon { @apply top-[140px] -left-10 h-[100px] w-[155px]; }
+
+  .nos-portrait__tag {
+    @apply absolute top-2 left-2 flex items-center gap-[5px] rounded-pill bg-ink px-2 py-1
+      font-body text-body-xs text-feature;
+  }
+  .nos-portrait__dot { @apply size-[5px] shrink-0 rounded-full bg-accent; }
+
+  @media (width >= 64rem) {
+    .nos-portrait__photo {
+      @apply h-auto;
+      aspect-ratio: 302 / 470;
+      border-radius: 8px 40px 8px 40px;
+    }
+    /* Posiciones en % del marco de 302×470 para escalar entre 1024 y 1440 */
+    .nos-portrait__shape--hoja { top: 46.8%; left: 23.2%; width: 99.3%; height: auto; }
+    .nos-portrait__shape--eslabon { top: 63.8%; left: -26.5%; width: 112.2%; height: auto; }
+    .nos-portrait__tag { @apply top-4 left-4 gap-1.5 px-3 py-1.5; }
+    .nos-portrait__dot { @apply size-1.5; }
+  }
+
+  .nos-sedes { @apply flex gap-4 border-t border-ink/10 pt-5 lg:gap-6 lg:pt-6; }
+  .nos-sede { @apply flex flex-1 flex-col gap-0.5 lg:gap-1; }
+
+  /* ======================================================================
+     3. FILOSOFÍA — palabras de personalidad
+     Mobile: acordeón (una abierta). Desktop: hover/foco activa la fila.
+     ====================================================================== */
+  .nos-filosofia { @apply bg-ink text-white; }
+  .nos-filosofia .nos-section__inner { @apply gap-8 lg:gap-14; }
+
+  .nos-words { @apply border-t border-white/20; }
+  .nos-word {
+    @apply border-b border-white/20 transition-[padding] duration-300 ease-out-soft;
+  }
+  .nos-word.is-open,
+  .nos-words:not(.is-ready) .nos-word { @apply pb-6 lg:pb-0; }
+
+  .nos-word__trigger {
+    @apply flex w-full cursor-pointer items-center gap-3 py-4 text-left text-feature
+      transition-[padding] duration-300 ease-out-soft;
+  }
+  .nos-word__num {
+    @apply w-7 shrink-0 font-display text-accent-sm font-normal text-white/70 uppercase
+      transition-colors duration-300;
+  }
+  .nos-word__text {
+    @apply min-w-0 font-display text-h2 font-medium text-white/70 transition-colors duration-300;
+  }
+  .nos-word.is-open .nos-word__num { @apply text-accent; }
+  .nos-word.is-open .nos-word__text { @apply text-feature; }
+  .nos-word__arrow { @apply hidden; }
+
+  /* Botón circular de abrir/cerrar (solo mobile) */
+  .nos-word__toggle {
+    @apply ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-white/40
+      bg-[url('../img/nosotros/icon-plus-feature.svg')] bg-center bg-no-repeat
+      transition-[background-color,border-color] duration-200;
+  }
+  .nos-word.is-open .nos-word__toggle { @apply border-feature bg-feature bg-none; }
+  .nos-word.is-open .nos-word__toggle::before {
+    content: "";
+    @apply h-0.5 w-4 rounded-full bg-ink;
+  }
+
+  /* Panel: colapsa con grid-template-rows (0fr → 1fr) */
+  .nos-word__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s var(--ease-out-soft), opacity 0.3s;
+  }
+  .nos-word__panel-inner { @apply flex min-h-0 items-center gap-4 overflow-hidden; }
+  .nos-word__shape { @apply h-14 w-auto shrink-0; }
+  .nos-word__desc { @apply font-body text-body-md text-feature; }
+
+  /* Sin animación en el primer pintado (el JS cierra los paneles al cargar) */
+  .nos-words.is-ready:not(.is-animated) * { transition: none !important; }
+
+  /* Los paneles solo se cierran cuando el JS ya tomó el control */
+  .nos-words.is-ready .nos-word:not(.is-open) .nos-word__panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  @media (width >= 64rem) {
+    .nos-word { @apply flex items-center justify-between gap-6; }
+    .nos-word__heading { @apply min-w-0 flex-1; }
+    .nos-word__trigger { @apply gap-0 py-5; }
+    .nos-word__num { @apply w-[108px]; }
+    .nos-word__text { @apply text-display-md xl:text-display-lg; }
+    .nos-word__toggle { @apply hidden; }
+    .nos-word__arrow {
+      @apply ml-5 block size-10 shrink-0 -translate-x-3 opacity-0
+        transition-[opacity,translate] duration-300 ease-out-soft;
+    }
+
+    .nos-word__panel {
+      @apply shrink-0;
+      transition: opacity 0.3s var(--ease-out-soft), translate 0.3s var(--ease-out-soft), visibility 0.3s;
+    }
+    .nos-word__panel-inner { @apply gap-5 xl:gap-7; }
+    .nos-word__shape { @apply h-16 xl:h-[84px]; }
+    .nos-word__desc { @apply max-w-[240px] text-body-lg xl:max-w-[340px]; }
+
+    .nos-words.is-ready .nos-word:not(.is-open) .nos-word__panel {
+      @apply invisible -translate-x-3;
+      grid-template-rows: 1fr;
+    }
+
+    /* Estado activo (hover / foco / seleccionado) */
+    .nos-word.is-open .nos-word__trigger,
+    .nos-words:not(.is-ready) .nos-word__trigger { @apply py-7; }
+    .nos-word.is-open .nos-word__arrow { @apply translate-x-0 opacity-100; }
+  }
+
+  /* ======================================================================
+     4. ENFOQUE CREATIVO — Idea 1 + Idea 2 = Identidad
+     Mobile: la ecuación es una fila y los textos se listan debajo (grid con
+     display:contents en cada pieza). Desktop: tres columnas con operadores.
+     ====================================================================== */
+  .nos-enfoque { @apply bg-feature text-ink; }
+  .nos-enfoque .nos-section__inner { @apply gap-8 lg:gap-[72px]; }
+
+  .nos-equation {
+    @apply grid items-end justify-between gap-x-2 gap-y-4;
+    grid-template-columns: repeat(5, auto);
+  }
+  /* Filete inferior de la fila de la ecuación */
+  .nos-equation::before {
+    content: "";
+    @apply border-b border-ink;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: stretch;
+  }
+  .nos-piece { display: contents; }
+  .nos-piece__shape { @apply flex items-end pt-4 pb-6; grid-row: 1; }
+  .nos-piece:nth-of-type(1) .nos-piece__shape { grid-column: 1; }
+  .nos-piece:nth-of-type(2) .nos-piece__shape { grid-column: 3; }
+  .nos-piece:nth-of-type(3) .nos-piece__shape { grid-column: 5; }
+  .nos-piece__img--hoja { @apply size-[76px]; }
+  .nos-piece__img--ola { @apply h-[76px] w-[74.2px]; }
+  .nos-piece__img--simbolo { @apply h-[84px] w-[81.5px]; }
+
+  .nos-operator {
+    @apply flex items-center justify-center self-center pt-4 pb-6 text-h1 leading-none;
+    grid-row: 1;
+  }
+  .nos-operator--plus { grid-column: 2; }
+  .nos-operator--equals { grid-column: 4; }
+
+  .nos-piece__text { @apply flex gap-4; grid-column: 1 / -1; }
+  .nos-piece:nth-of-type(1) .nos-piece__text { @apply mt-2; }
+  .nos-piece__title { @apply w-24 shrink-0; }
+
+  @media (width >= 64rem) {
+    .nos-equation { @apply flex items-start justify-between gap-4; }
+    .nos-equation::before { content: none; }
+    .nos-piece { @apply flex min-w-0 flex-[0_1_362px] flex-col gap-5; }
+    .nos-piece__shape { @apply h-[280px] border-b border-ink pt-0 pb-6; }
+    .nos-piece__img--hoja { @apply size-[200px]; }
+    .nos-piece__img--ola { @apply h-[200px] w-[195.3px]; }
+    .nos-piece__img--simbolo { @apply h-[220px] w-[213.5px]; }
+    .nos-operator { @apply h-60 w-[43px] shrink-0 self-start p-0 text-display-lg; }
+    .nos-piece__text { @apply flex-col gap-3; }
+    .nos-piece:nth-of-type(1) .nos-piece__text { @apply mt-0; }
+    .nos-piece__title { @apply w-auto; }
+    .nos-piece__desc { @apply max-w-[320px]; }
+  }
+
+  /* ======================================================================
+     5. TRAYECTORIA — cifras + línea de tiempo
+     ====================================================================== */
+  .nos-stats { @apply flex flex-col lg:grid lg:grid-cols-3 lg:gap-6; }
+  .nos-stat {
+    @apply grid items-center gap-x-4 gap-y-0.5 border-t border-ink py-4;
+    grid-template-columns: 92px 1fr;
+  }
+  .nos-stat__term { display: contents; }
+  .nos-stat__num { @apply text-number-2 tabular-nums; grid-row: 1 / 3; }
+  .nos-stat__label { @apply self-end; grid-column: 2; }
+  .nos-stat__desc { @apply self-start; grid-column: 2; }
+
+  @media (width >= 64rem) {
+    .nos-stat { @apply flex flex-col items-start gap-1 pt-6 pb-0; }
+    .nos-stat__num { @apply text-number-1; }
+    .nos-stat__label { @apply self-start; }
+    .nos-stat__desc { @apply mt-1 max-w-[300px]; }
+  }
+
+  .nos-timeline { @apply flex flex-col gap-6 lg:gap-8 lg:pt-6; }
+  .nos-timeline__head { @apply flex items-end justify-between gap-6; }
+  .nos-timeline__title { @apply flex flex-col gap-1 lg:gap-2; }
+  .nos-timeline__controls { @apply flex shrink-0 items-center gap-2; }
+  .nos-timeline__controls p { @apply lg:mr-2; }
+
+  .nos-arrow {
+    @apply hidden size-12 cursor-pointer place-items-center rounded-full border border-ink bg-ink text-white
+      transition-[background-color,color,border-color] duration-200 ease-out-soft lg:grid;
+  }
+  .nos-arrow:hover:not(:disabled) { @apply bg-neutral-700; }
+  .nos-arrow:disabled { @apply cursor-default border-ink/10 bg-transparent text-muted; }
+  .nos-arrow__icon {
+    @apply block size-5 bg-current;
+    mask: url('../img/icons/arrow-right-dark.svg') center / contain no-repeat;
+  }
+  .nos-arrow--prev .nos-arrow__icon { transform: rotate(180deg); }
+
+  /* Riel horizontal con scroll-snap; en mobile sangra hasta el borde derecho */
+  .nos-timeline__track {
+    @apply -mr-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-5 lg:mr-0 lg:gap-6 lg:pr-0;
+    overscroll-behavior-x: contain;
+  }
+  .nos-timeline__track.is-dragging {
+    @apply cursor-grabbing select-none;
+    scroll-snap-type: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nos-timeline__track { cursor: grab; }
+  }
+
+  .nos-hito { @apply flex w-[272px] shrink-0 snap-start flex-col gap-1.5 lg:w-[302px] lg:gap-2; }
+  .nos-hito__visual { @apply flex h-[180px] items-end pb-3 lg:h-[220px] lg:pb-4; }
+  .nos-hito__visual--photo { @apply pb-0 lg:pb-0; }
+  .nos-hito__shape { @apply max-w-none; }
+  .nos-hito__shape--hoja { @apply size-[110px] lg:size-[150px]; }
+  .nos-hito__shape--ola { @apply h-[109.7px] w-[107px] lg:h-[149.6px] lg:w-[146.1px]; }
+  .nos-hito__shape--eslabon { @apply h-[108.9px] w-[168.8px] lg:h-[148.5px] lg:w-[230.1px]; }
+  .nos-hito__shape--ese { @apply h-[93.7px] w-[166.2px] lg:h-[127.8px] lg:w-[226.6px]; }
+  .nos-hito__photo {
+    @apply size-full object-cover;
+    border-radius: 6px 24px 6px 24px;
+  }
+  @media (width >= 64rem) {
+    .nos-hito__photo { border-radius: 8px 32px 8px 32px; }
+  }
+
+  .nos-hito__rail { @apply mb-2 flex items-center gap-2 pt-1 lg:pt-2; }
+  .nos-hito__dot {
+    @apply size-3 shrink-0 rounded-full border-[1.5px] border-ink bg-white transition-colors duration-300;
+  }
+  .nos-hito__line { @apply h-px flex-1 bg-ink/10 transition-colors duration-300; }
+  .nos-hito.is-active .nos-hito__dot { @apply bg-ink; }
+  .nos-hito.is-active .nos-hito__line { @apply h-0.5 bg-ink; }
+  .nos-hito__year { @apply text-number-2; }
+
+  .nos-timeline__progress { @apply relative hidden h-0.5 bg-ink/10 lg:block; }
+  .nos-timeline__bar {
+    @apply absolute inset-y-0 left-0 w-1/5 bg-ink transition-[width] duration-500 ease-out-soft;
+  }
+
+  .nos-timeline__dots { @apply flex gap-2 lg:hidden; }
+  .nos-timeline__dots span {
+    @apply h-2 w-2 rounded-[4px] bg-ink/10 transition-[width,background-color] duration-300 ease-out-soft;
+  }
+  .nos-timeline__dots span.is-active { @apply w-6 bg-ink; }
+
+  /* ======================================================================
+     6. MARCAS — marquee infinito
+     ====================================================================== */
+  .nos-marcas {
+    @apply flex flex-col gap-10 overflow-hidden bg-ink py-20 text-white lg:gap-16 lg:py-[140px];
+  }
+  .nos-marcas__content { @apply flex flex-col gap-6 lg:gap-14; }
+  .nos-marcas__intro {
+    @apply flex flex-col items-start gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12;
+  }
+  .nos-marcas__text { @apply lg:max-w-[846px]; }
+
+  .nos-marquee {
+    @apply flex h-[84px] items-center overflow-hidden lg:h-[150px];
+    --marquee-gap: 20px;
+  }
+  .nos-marquee__track {
+    @apply flex w-max shrink-0;
+    animation: nos-marquee var(--marquee-duration, 45s) linear infinite;
+  }
+  .nos-marquee:hover .nos-marquee__track,
+  .nos-marquee:focus-within .nos-marquee__track,
+  .nos-marquee.is-paused .nos-marquee__track {
+    animation-play-state: paused;
+  }
+  .nos-marquee__list {
+    @apply flex shrink-0 items-center;
+    gap: var(--marquee-gap);
+    padding-right: var(--marquee-gap);
+  }
+
+  .nos-brand { @apply flex items-center gap-3.5 rounded-[4px] text-feature lg:gap-6; }
+  .nos-brand__thumb {
+    @apply h-[84px] w-[110px] shrink-0 object-cover lg:h-[150px] lg:w-[200px];
+    border-radius: 4px 18px 4px 18px;
+  }
+  .nos-brand__name {
+    @apply font-display text-h2 font-medium whitespace-nowrap lg:text-display-md;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+  .nos-brand:hover .nos-brand__name,
+  .nos-brand:focus-visible .nos-brand__name { background-size: 100% 2px; }
+  .nos-brand__sep { @apply h-3.5 w-[24.8px] shrink-0 lg:h-6 lg:w-[42.6px]; }
+
+  @media (width >= 64rem) {
+    .nos-marquee { --marquee-gap: 32px; }
+    .nos-brand__thumb { border-radius: 6px 24px 6px 24px; }
+  }
+
+  @keyframes nos-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Países */
+  .nos-paises { @apply flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-10; }
+  .nos-paises__list { @apply flex flex-wrap gap-x-3 gap-y-2 lg:gap-10; }
+  .nos-paises__list li { @apply flex items-center gap-3 lg:gap-10; }
+  .nos-paises__list li:not(:last-child)::after {
+    content: "";
+    @apply size-1.5 shrink-0 rounded-full bg-accent lg:size-2;
+  }
+
+  /* ======================================================================
+     MOVIMIENTO REDUCIDO
+     ====================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    /* Marquee estático y desplazable; sin copia ni botón de pausa */
+    .nos-marquee { @apply overflow-x-auto; }
+    .nos-marquee__track { animation: none !important; }
+    .nos-marquee__list[aria-hidden="true"],
+    .nos-marcas__toggle { @apply hidden; }
+    .nos-cover:hover .nos-cover__img,
+    .nos-cover:focus-visible .nos-cover__img { transform: none; }
+  }
+}
