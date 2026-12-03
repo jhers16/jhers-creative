@@ -13,10 +13,12 @@ const dos = (n) => String(n).padStart(2, '0');
 
 const ICONS = 'img/icons';
 
-/** <img> con dimensiones reales (evita saltos de diseño) y carga diferida opcional. */
+/** <img> con dimensiones reales (evita saltos de diseño) y carga diferida opcional.
+ *  `posicion` (opcional) = object-position del recorte (la imagen nunca se deforma, solo se recorta). */
 function img(data, { cls = '', alt = data?.alt ?? '', lazy = true, sizes = '' } = {}) {
   if (!data?.src) return '';
-  return `<img class="${cls}" src="${esc(data.src)}" alt="${esc(alt)}" width="${data.width}" height="${data.height}"${
+  const pos = data.posicion ? ` style="object-position: ${esc(data.posicion)}"` : '';
+  return `<img class="${cls}" src="${esc(data.src)}" alt="${esc(alt)}" width="${data.width}" height="${data.height}"${pos}${
     lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'
   }${sizes ? ` sizes="${sizes}"` : ''} />`;
 }
@@ -252,62 +254,64 @@ function solucion({ caso }) {
         </div>
       </div>
 
-      <div class="pr-bloque">
+      ${
+        s.paleta?.length
+          ? `<div class="pr-bloque">
         <div class="pr-bloque__head">
           <h3 class="pr-bloque__h3">Paleta de color</h3>
           <p class="pr-bloque__nota pr-solo-lg">Haz clic en un color para copiar su HEX</p>
         </div>
-        <ul class="pr-paleta" aria-label="Colores de la marca">
-          ${s.paleta
-            .map(
-              (c) => `
-            <li>
-              <button class="pr-color" type="button" data-copiar-hex="${esc(c.hex)}">
-                <span class="pr-color__muestra${c.borde ? ' pr-color__muestra--borde' : ''}" style="--muestra: ${esc(c.hex)}" aria-hidden="true"></span>
-                <span class="pr-color__info">
-                  <span class="pr-color__nombre">${esc(c.nombre)}</span>
-                  <span class="pr-color__hex accent-label font-normal">
-                    ${esc(c.hex)}
-                    <img src="img/icons/copy-muted-dark.svg" alt="" width="20" height="20" />
-                  </span>
-                </span>
-                <span class="visually-hidden">— copiar código HEX</span>
-              </button>
-            </li>`,
-            )
-            .join('')}
-        </ul>
+        ${paletaLista(s.paleta)}
         <p class="pr-bloque__nota pr-solo-movil">Desliza →&nbsp;&nbsp;·&nbsp;&nbsp;toca un color para copiar su HEX</p>
-      </div>
+      </div>`
+          : ''
+      }
 
-      <div class="pr-bloque">
+      ${
+        s.tipografias?.length
+          ? `<div class="pr-bloque">
         <div class="pr-bloque__head pr-bloque__head--base">
           <h3 class="pr-bloque__h3">Tipografía</h3>
           ${s.notaTipografia ? `<p class="pr-bloque__nota pr-solo-lg">${esc(s.notaTipografia)}</p>` : ''}
         </div>
         <ul class="pr-tipos">
-          ${s.tipografias
-            .map(
-              (t) => `
+          ${s.tipografias.map(tipoItem).join('')}
+        </ul>
+        ${s.notaTipografia ? `<p class="pr-bloque__nota pr-solo-movil">${esc(s.notaTipografia)}</p>` : ''}
+      </div>`
+          : ''
+      }
+    </div>
+  </section>`;
+}
+
+/** Tarjeta de tipografía. Si la fuente no es web (`imagen`), se muestra el espécimen
+ *  recortado de la lámina original de la marca en lugar de simularla con otra fuente. */
+function tipoItem(t) {
+  const desc = `
+                <p class="pr-tipo__desc">
+                  <span class="pr-solo-lg">${esc(t.descripcion)}</span>
+                  <span class="pr-solo-movil">${esc(t.descripcionCorta || t.descripcion)}</span>
+                </p>`;
+  if (t.imagen) {
+    return `
+            <li class="pr-tipo pr-tipo--imagen">
+              ${img(t.imagen, { cls: 'pr-tipo__img' })}
+              <div class="pr-tipo__info">
+                <p class="eyebrow text-muted">${esc(t.uso)}</p>
+                <p class="pr-tipo__nombre">${esc(t.nombre)}</p>${desc}
+              </div>
+            </li>`;
+  }
+  return `
             <li class="pr-tipo" style="--tipo-familia: ${t.familia}; --tipo-estilo: ${t.estilo}">
               <p class="pr-tipo__aa" style="font-weight: ${t.peso}" aria-hidden="true">Aa</p>
               <div class="pr-tipo__info">
                 <p class="eyebrow text-muted">${esc(t.uso)}</p>
                 <p class="pr-tipo__nombre">${esc(t.nombre)}</p>
-                <p class="pr-tipo__muestra pr-solo-lg" style="font-weight: ${t.muestraPeso}">${esc(t.muestra)}</p>
-                <p class="pr-tipo__desc">
-                  <span class="pr-solo-lg">${esc(t.descripcion)}</span>
-                  <span class="pr-solo-movil">${esc(t.descripcionCorta)}</span>
-                </p>
+                <p class="pr-tipo__muestra pr-solo-lg" style="font-weight: ${t.muestraPeso}">${esc(t.muestra)}</p>${desc}
               </div>
-            </li>`,
-            )
-            .join('')}
-        </ul>
-        ${s.notaTipografia ? `<p class="pr-bloque__nota pr-solo-movil">${esc(s.notaTipografia)}</p>` : ''}
-      </div>
-    </div>
-  </section>`;
+            </li>`;
 }
 
 /* --------------------------------------------------------------------------
