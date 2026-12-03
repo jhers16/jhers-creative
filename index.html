@@ -103,12 +103,15 @@
       <section class="hero on-dark" aria-labelledby="hero-titulo">
         <div class="hero__inner">
           <div class="showreel" data-showreel>
+            <!-- Showreel con sonido: 9 marcas del logofolio al ritmo del sonido del logo, que cierra con el logo animado.
+                 En pantallas verticales (móvil, tablet en vertical) se usa la versión 720×1280 para no recortar las marcas. -->
             <video class="showreel__video" autoplay muted loop playsinline preload="metadata"
-              poster="img/inicio/showreel-poster.webp" width="960" height="540"
-              aria-label="Showreel 2026 de Jhers Creative: logo animado y proyectos del estudio" data-showreel-video>
-              <source src="img/inicio/showreel.webm" type="video/webm" />
-              <source src="img/inicio/showreel.mp4" type="video/mp4" />
-              <img src="img/inicio/showreel-poster.webp" alt="Showreel 2026 de Jhers Creative" width="960" height="540" />
+              poster="img/inicio/showreel-marcas-poster.webp" width="1280" height="720"
+              aria-label="Showreel de Jhers Creative: logos, colores y aplicaciones de nueve marcas del estudio, y el logo animado al final" data-showreel-video
+              data-poster-vertical="img/inicio/showreel-marcas-vertical-poster.webp">
+              <source src="img/inicio/showreel-marcas-vertical.mp4" type="video/mp4" media="(orientation: portrait)" />
+              <source src="img/inicio/showreel-marcas.mp4" type="video/mp4" />
+              <img src="img/inicio/showreel-marcas-poster.webp" alt="Showreel de Jhers Creative" width="1280" height="720" />
             </video>
 
             <div class="showreel__controls">
