@@ -123,11 +123,13 @@
           </div>
         </div>
 
-        <!-- Mosaico de trabajo: fila escalonada en desktop, carrusel táctil en mobile -->
+        <!-- Mosaico de trabajo: fila escalonada en desktop, carrusel táctil en mobile.
+             H02: portadas en WebP con srcset; sizes = ancho real que cubre la imagen (object-cover).
+             Mil deseos es el LCP (fetchpriority alta); Muppet se oculta en móvil (lazy, no se descarga). -->
         <ul class="nos-mosaic" aria-label="Algunos de nuestros proyectos">
           <li class="nos-mosaic__item nos-mosaic__item--1">
             <a class="nos-cover" href="proyecto.html?p=mil-deseos">
-              <img class="nos-cover__img" src="img/nosotros/portada-mil-deseos.jpg" alt="Logotipo de Mil deseos sobre un fondo rosado con anillos" width="1400" height="816" />
+              <img class="nos-cover__img" src="img/nosotros/portada-mil-deseos-960.webp" srcset="img/nosotros/portada-mil-deseos-640.webp 640w, img/nosotros/portada-mil-deseos-960.webp 960w, img/nosotros/portada-mil-deseos-1280.webp 1280w" sizes="(min-width: 64rem) 760px, 520px" alt="Logotipo de Mil deseos sobre un fondo rosado con anillos" width="1400" height="816" fetchpriority="high" decoding="async" />
               <span class="nos-cover__tag">
                 <span class="font-display text-h6 font-semibold text-feature">Mil deseos</span>
                 <span class="nos-cover__cat text-body-xs text-white/70">Joyería</span>
@@ -136,7 +138,7 @@
           </li>
           <li class="nos-mosaic__item nos-mosaic__item--2">
             <a class="nos-cover" href="proyecto.html?p=pekeko-kids">
-              <img class="nos-cover__img" src="img/nosotros/portada-pekeko-kids.jpg" alt="Papelería de Pekeko Kids con patrón de flores y nubes" width="1400" height="933" />
+              <img class="nos-cover__img" src="img/nosotros/portada-pekeko-kids-960.webp" srcset="img/nosotros/portada-pekeko-kids-640.webp 640w, img/nosotros/portada-pekeko-kids-960.webp 960w, img/nosotros/portada-pekeko-kids-1280.webp 1280w" sizes="(min-width: 64rem) 840px, 510px" alt="Papelería de Pekeko Kids con patrón de flores y nubes" width="1400" height="933" decoding="async" />
               <span class="nos-cover__tag">
                 <span class="font-display text-h6 font-semibold text-feature">Pekeko Kids</span>
                 <span class="nos-cover__cat text-body-xs text-white/70">Moda infantil</span>
@@ -145,7 +147,7 @@
           </li>
           <li class="nos-mosaic__item nos-mosaic__item--3">
             <a class="nos-cover" href="proyecto.html?p=margie">
-              <img class="nos-cover__img" src="img/nosotros/portada-margie.jpg" alt="Monograma de Margie en coral sobre fondo crema" width="1400" height="662" />
+              <img class="nos-cover__img" src="img/nosotros/portada-margie-960.webp" srcset="img/nosotros/portada-margie-640.webp 640w, img/nosotros/portada-margie-960.webp 960w, img/nosotros/portada-margie-1280.webp 1280w" sizes="(min-width: 64rem) 810px, 550px" alt="Monograma de Margie en coral sobre fondo crema" width="1400" height="662" decoding="async" />
               <span class="nos-cover__tag">
                 <span class="font-display text-h6 font-semibold text-feature">Margie</span>
                 <span class="nos-cover__cat text-body-xs text-white/70">Cases para iPhone</span>
@@ -154,7 +156,7 @@
           </li>
           <li class="nos-mosaic__item nos-mosaic__item--4">
             <a class="nos-cover" href="proyecto.html?p=muppet">
-              <img class="nos-cover__img" src="img/nosotros/portada-muppet.jpg" alt="Bolsa de tela de Muppet con la mascota aguacate" width="1400" height="1095" />
+              <img class="nos-cover__img" src="img/nosotros/portada-muppet-960.webp" srcset="img/nosotros/portada-muppet-640.webp 640w, img/nosotros/portada-muppet-960.webp 960w, img/nosotros/portada-muppet-1280.webp 1280w" sizes="(min-width: 64rem) 620px, 1px" alt="Bolsa de tela de Muppet con la mascota aguacate" width="1400" height="1095" loading="lazy" decoding="async" />
               <span class="nos-cover__tag">
                 <span class="font-display text-h6 font-semibold text-feature">Muppet</span>
                 <span class="nos-cover__cat text-body-xs text-white/70">Ropa de segunda mano</span>
