@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Jhers Creative — Framework CSS personalizado
+   Tailwind CSS v4 + tokens del sistema de diseño (Figma → Core Components A)
+   ========================================================================== */
+
+@import "tailwindcss";
+@import "./layout.css";
+@import "./pages/inicio.css";
+@import "./pages/servicios.css";
+@import "./pages/proyectos.css";
+@import "./pages/proyecto.css";
+@import "./pages/nosotros.css";
+@import "./pages/contacto.css";
+
+/* --------------------------------------------------------------------------
+   1. TOKENS (@theme) — generan utilidades: bg-brand, text-ink, font-display…
+   -------------------------------------------------------------------------- */
+@theme {
+  /* Tipografías */
+  --font-display: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Mukta", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body);
+
+  /* Primitivos de color */
+  --color-primary-50: #eef2fa;
+  --color-primary-100: #dce4f5;
+  --color-primary-200: #bacaeb;
+  --color-primary-300: #97afe0;
+  --color-primary-400: #7c99d6;
+  --color-primary-500: #6486cd;
+  --color-primary-600: #4466b0;
+  --color-primary-700: #344f8a;
+  --color-primary-800: #253863;
+  --color-primary-900: #16223c;
+
+  --color-secondary-50: #f0f7f8;
+  --color-secondary-100: #dcecef;
+  --color-secondary-200: #c0dde3;
+  --color-secondary-300: #a3cbd3;
+  --color-secondary-400: #86b9c4;
+  --color-secondary-500: #5f9dab;
+  --color-secondary-600: #2f6a75;
+  --color-secondary-700: #24525a;
+  --color-secondary-800: #193a40;
+  --color-secondary-900: #0e2226;
+
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f3f4f8;
+  --color-neutral-100: #e6e7ec;
+  --color-neutral-200: #d2d4da;
+  --color-neutral-300: #b3b5bd;
+  --color-neutral-400: #9496a1;
+  --color-neutral-500: #777986;
+  --color-neutral-600: #5b5d6b;
+  --color-neutral-700: #404252;
+  --color-neutral-800: #1f2333;
+  --color-neutral-900: #0e131f;
+
+  --color-accent-50: #f5fae8;
+  --color-accent-100: #e8f3c9;
+  --color-accent-200: #d3e89c;
+  --color-accent-300: #c2de7d;
+  --color-accent-400: #b1d45f;
+  --color-accent-500: #94b83f;
+  --color-accent-600: #4e6a1a;
+  --color-accent-700: #3b5013;
+  --color-accent-800: #29380d;
+  --color-accent-900: #172007;
+
+  --color-cream-50: #fbfaf1;
+  --color-cream-100: #f6f4e2;
+  --color-cream-200: #efecca;
+  --color-cream-300: #e2dda8;
+  --color-cream-400: #cfc77f;
+
+  /* Colores semánticos (colección "color" de Figma) */
+  --color-ink: #0e131f;              /* texto sobre claro · fondo inverso */
+  --color-page: #ffffff;             /* backgrounds/page/default */
+  --color-surface: #f3f4f8;          /* backgrounds/surface/default */
+  --color-feature: #efecca;          /* backgrounds/surface/feature (crema) */
+  --color-feature-subtle: #fbfaf1;   /* backgrounds/surface/feature-subtle */
+  --color-brand: #6486cd;            /* backgrounds/fill/brand/default */
+  --color-brand-strong: #4466b0;     /* fill/brand/strong · text/brand/default · border/focus */
+  --color-brand-subtle: #eef2fa;
+  --color-brand-on-dark: #7c99d6;
+  --color-accent: #b1d45f;           /* fill/accent/default · text/accent/on-dark · focus-on-dark */
+  --color-secondary: #86b9c4;        /* fill/secondary/default */
+  --color-secondary-subtle: #dcecef;
+  --color-muted: #5b5d6b;            /* text/neutral/bg-default/muted */
+  --color-line: #d2d4da;             /* border/neutral/default */
+  --color-danger: #b42318;           /* estados de error (formularios) */
+
+  /* Radios */
+  --radius-pill: 999px;
+
+  /* Escala tipográfica (estilos de texto de Figma) */
+  --text-display-xl: 6rem;           /* 96/96 · -4% */
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-lg: 5rem;           /* 80/84 · -3.5% */
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.035em;
+  --text-display-md: 3.75rem;        /* 60/65 · -3% */
+  --text-display-md--line-height: 1.0833;
+  --text-display-md--letter-spacing: -0.03em;
+
+  --text-h1: 2.875rem;               /* 46/51 · -2% */
+  --text-h1--line-height: 1.1087;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: 2.25rem;                /* 36/41 · -2% */
+  --text-h2--line-height: 1.1389;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.75rem;                /* 28/33 · -1% */
+  --text-h3--line-height: 1.1786;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h4: 1.375rem;               /* 22/28 · -1% */
+  --text-h4--line-height: 1.2727;
+  --text-h4--letter-spacing: -0.01em;
+  --text-h5: 1.125rem;               /* 18/25 */
+  --text-h5--line-height: 1.3889;
+  --text-h6: 1rem;                   /* 16/22 */
+  --text-h6--line-height: 1.375;
+
+  --text-body-xl: 1.3125rem;         /* 21/33 */
+  --text-body-xl--line-height: 1.5714;
+  --text-body-lg: 1.125rem;          /* 18/29 */
+  --text-body-lg--line-height: 1.6111;
+  --text-body-md: 1rem;              /* 16/26 */
+  --text-body-md--line-height: 1.625;
+  --text-body-sm: 0.875rem;          /* 14/22 */
+  --text-body-sm--line-height: 1.5714;
+  --text-body-xs: 0.75rem;           /* 12/18 · +1% */
+  --text-body-xs--line-height: 1.5;
+  --text-body-xs--letter-spacing: 0.01em;
+
+  --text-number-1: 6rem;             /* 96/96 · -3% */
+  --text-number-1--line-height: 1;
+  --text-number-1--letter-spacing: -0.03em;
+  --text-number-2: 3.25rem;          /* 52/52 · -3% */
+  --text-number-2--line-height: 1;
+  --text-number-2--letter-spacing: -0.03em;
+
+  --text-accent-md: 1rem;            /* 16/20 · +1% · MAYÚSCULAS */
+  --text-accent-md--line-height: 1.25;
+  --text-accent-md--letter-spacing: 0.01em;
+  --text-accent-sm: 0.875rem;        /* 14/18 · +1% · MAYÚSCULAS */
+  --text-accent-sm--line-height: 1.2857;
+  --text-accent-sm--letter-spacing: 0.01em;
+  --text-eyebrow: 0.8125rem;         /* 13/18 · +10% · MAYÚSCULAS */
+  --text-eyebrow--line-height: 1.3846;
+  --text-eyebrow--letter-spacing: 0.1em;
+  --text-button: 1rem;               /* 16/20 · +1% */
+  --text-button--line-height: 1.25;
+  --text-button--letter-spacing: 0.01em;
+
+  /* Movimiento */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page font-body text-body-md text-ink antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+  img, svg, video {
+    display: block;
+    max-width: 100%;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-strong);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  [data-theme="dark"] :focus-visible {
+    outline-color: var(--color-accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. COMPONENTES PROPIOS (Core Components A · UI)
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* Contenedor: 20px de margen en mobile, 80px en desktop, ancho máx. 1440 */
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 lg:px-20;
+  }
+
+  /* Botón pastilla — Tamaño S (44px) por defecto, L (56px) con .btn-lg */
+  .btn {
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2.5 rounded-pill px-5
+      font-display text-button font-semibold whitespace-nowrap
+      transition-[background-color,color,border-color,transform] duration-200 ease-out-soft;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-lg { @apply h-14 px-7; }
+  .btn-icon { @apply size-11 px-0; }
+  .btn-icon.btn-lg { @apply size-14; }
+
+  .btn-feature { @apply bg-feature text-ink hover:bg-cream-300; }
+  .btn-inverse { @apply bg-ink text-white hover:bg-neutral-700; }
+  .btn-brand { @apply bg-brand text-ink hover:bg-primary-400; }
+  .btn-accent { @apply bg-accent text-ink hover:bg-accent-300; }
+  .btn-outline-light { @apply border-[1.5px] border-white/20 text-white hover:border-white/60; }
+  .btn-outline-dark { @apply border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white; }
+
+  /* Etiquetas de texto */
+  .eyebrow { @apply font-display text-eyebrow font-semibold uppercase; }
+  .accent-label { @apply font-display text-accent-sm font-medium uppercase; }
+
+  /* Etiqueta de sección: "(01) Proyectos destacados" + filete */
+  .section-label { @apply flex w-full flex-col gap-4; }
+  .section-label__row { @apply flex w-full items-center justify-between gap-6; }
+  .section-label__rule { @apply h-px w-full bg-line; }
+  .on-dark .section-label__rule { @apply bg-white/20; }
+
+  /* Punto activo de navegación */
+  .nav-dot { @apply inline-block size-1.5 shrink-0 rounded-full bg-accent; }
+
+  /* Enlace con subrayado animado */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s var(--ease-out-soft);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+
+  /* Toast (avisos breves: "Correo copiado"…) — check + título + línea secundaria */
+  .toast {
+    @apply pointer-events-none fixed bottom-6 left-1/2 z-[60] flex w-max max-w-[calc(100vw-32px)] -translate-x-1/2 translate-y-4
+      items-center gap-3 rounded-pill border border-white/20 bg-ink py-4 pr-6 pl-5 font-body text-body-sm font-medium
+      text-white opacity-0 transition-[opacity,transform] duration-300 ease-out-soft;
+    box-shadow: 0 8px 24px rgb(14 19 31 / 0.25);
+  }
+  .toast.is-visible { @apply translate-y-0 opacity-100; }
+  .toast__icon { @apply grid size-7 shrink-0 place-items-center rounded-pill bg-accent; }
+  .toast__icon img { @apply size-4; }
+  .toast.is-error .toast__icon { display: none; }
+  .toast__text { @apply flex flex-col; }
+  .toast__sub { @apply font-normal text-white/70; }
+  .toast__sub:empty { display: none; }
+}
+
+/* Utilidad para ocultar visualmente pero mantener accesible */
+@utility visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
