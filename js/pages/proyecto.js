@@ -5,7 +5,7 @@ window.JC = window.JC || {};
 // Detalle de proyecto: /proyecto?p=slug
 // Renderiza el caso con JavaScript a partir de proyectos.js (lista y orden) y casos.js (contenido).
 const { proyectos, getProyecto } = window.JC;
-const { getCaso, getPortada } = window.JC;
+const { getCaso, getBreve, getPortada } = window.JC;
 const R = window.JC;
 const { initIndice } = window.JC;
 const { initLightbox } = window.JC;
@@ -44,10 +44,12 @@ function render() {
   }
 
   const caso = getCaso(slug);
+  const breve = caso ? null : getBreve(slug);
   const i = proyectos.indexOf(proyecto);
   const ctx = {
     proyecto,
     caso,
+    breve,
     numero: i + 1,
     total: proyectos.length,
     portada: caso?.portada || getPortada(proyecto),
@@ -72,7 +74,9 @@ function render() {
         R.lightbox(ctx),
         R.toastColor(),
       ]
-    : [R.hero(ctx), R.resumen(ctx), R.vecinos(ctx)];
+    : breve
+      ? [R.hero(ctx), R.breve(ctx), R.vecinos(ctx), R.toastColor()]
+      : [R.hero(ctx), R.resumen(ctx), R.vecinos(ctx)];
 
   root.innerHTML = partes.join('');
   root.removeAttribute('aria-busy');
@@ -80,6 +84,7 @@ function render() {
   setMeta(
     proyecto.nombre,
     caso?.metaDescription ||
+      breve?.metaDescription ||
       `${proyecto.nombre}: ${proyecto.resumen || proyecto.categoriaLabel} (${proyecto.anio}). Proyecto de Jhers Creative.`,
   );
 
@@ -87,6 +92,8 @@ function render() {
     cargarFuentes(caso.solucion?.fuentes);
     initIndice(root, caso.capitulos);
     initLightbox(root, caso.galeria.items);
+    initPaleta(root);
+  } else if (breve) {
     initPaleta(root);
   }
 
