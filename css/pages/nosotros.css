@@ -143,15 +143,8 @@
   }
   .nos-portrait__photo--jhers { @apply bg-feature; }
   .nos-portrait__photo--andeck { @apply bg-secondary; }
-  .nos-portrait__shape { @apply absolute max-w-none; }
-  .nos-portrait__shape--hoja { @apply top-[100px] left-10 size-[150px]; }
-  .nos-portrait__shape--eslabon { @apply top-[140px] -left-10 h-[100px] w-[155px]; }
-
-  .nos-portrait__tag {
-    @apply absolute top-2 left-2 flex items-center gap-[5px] rounded-pill bg-ink px-2 py-1
-      font-body text-body-xs text-feature;
-  }
-  .nos-portrait__dot { @apply size-[5px] shrink-0 rounded-full bg-accent; }
+  /* Retratos reales del equipo (hallazgo H05 del informe de optimización) */
+  .nos-portrait__img { @apply absolute inset-0 size-full object-cover; object-position: 50% 22%; }
 
   @media (width >= 64rem) {
     .nos-portrait__photo {
@@ -159,11 +152,6 @@
       aspect-ratio: 302 / 470;
       border-radius: 8px 40px 8px 40px;
     }
-    /* Posiciones en % del marco de 302×470 para escalar entre 1024 y 1440 */
-    .nos-portrait__shape--hoja { top: 46.8%; left: 23.2%; width: 99.3%; height: auto; }
-    .nos-portrait__shape--eslabon { top: 63.8%; left: -26.5%; width: 112.2%; height: auto; }
-    .nos-portrait__tag { @apply top-4 left-4 gap-1.5 px-3 py-1.5; }
-    .nos-portrait__dot { @apply size-1.5; }
   }
 
   .nos-sedes { @apply flex gap-4 border-t border-ink/10 pt-5 lg:gap-6 lg:pt-6; }
