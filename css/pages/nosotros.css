@@ -291,13 +291,17 @@
   @media (width >= 64rem) {
     .nos-equation { @apply flex items-start justify-between gap-4; }
     .nos-equation::before { content: none; }
+    /* Cada figura y su texto van centrados en su columna, y los operadores quedan a
+       la misma distancia de las dos figuras que unen (antes las figuras iban a la
+       izquierda y el + y el = quedaban pegados a la figura siguiente). */
     .nos-piece { @apply flex min-w-0 flex-[0_1_362px] flex-col gap-5; }
-    .nos-piece__shape { @apply h-[280px] border-b border-ink pt-0 pb-6; }
-    .nos-piece__img--hoja { @apply size-[200px]; }
-    .nos-piece__img--ola { @apply h-[200px] w-[195.3px]; }
-    .nos-piece__img--simbolo { @apply h-[220px] w-[213.5px]; }
-    .nos-operator { @apply h-60 w-[43px] shrink-0 self-start p-0 text-display-lg; }
-    .nos-piece__text { @apply flex-col gap-3; }
+    .nos-piece__shape { @apply h-[280px] items-center justify-center border-b border-ink pt-0 pb-6; }
+    /* Entre 1024 y 1279 px las figuras son un poco menores para que el + y el = respiren */
+    .nos-piece__img--hoja { @apply size-[160px] xl:size-[200px]; }
+    .nos-piece__img--ola { @apply h-[160px] w-[156.2px] xl:h-[200px] xl:w-[195.3px]; }
+    .nos-piece__img--simbolo { @apply h-[176px] w-[170.8px] xl:h-[220px] xl:w-[213.5px]; }
+    .nos-operator { @apply h-[256px] w-[43px] shrink-0 self-start p-0 text-display-lg; }
+    .nos-piece__text { @apply flex-col items-center gap-3 text-center; }
     .nos-piece:nth-of-type(1) .nos-piece__text { @apply mt-0; }
     .nos-piece__title { @apply w-auto; }
     .nos-piece__desc { @apply max-w-[320px]; }
