@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icono local / Alerta" clip-path="url(#clip0_0_117)">
+<path id="Fondo" d="M10 20C15.5228 20 20 15.5228 20 10C20 4.47715 15.5228 0 10 0C4.47715 0 0 4.47715 0 10C0 15.5228 4.47715 20 10 20Z" fill="#B42318"/>
+<path id="Signo" d="M10 5.25V11" stroke-width="2" stroke-linecap="round" stroke="white"/>
+<path id="Punto" d="M10 15.7C10.718 15.7 11.3 15.118 11.3 14.4C11.3 13.682 10.718 13.1 10 13.1C9.28203 13.1 8.7 13.682 8.7 14.4C8.7 15.118 9.28203 15.7 10 15.7Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_117">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>
