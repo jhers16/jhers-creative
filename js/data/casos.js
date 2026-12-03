@@ -88,7 +88,6 @@ const casos = {
         { nombre: 'Arena rosada', hex: '#D9C2B8' },
         { nombre: 'Perla', hex: '#F5EEE9', borde: true },
       ],
-      notaTipografia: 'Fuentes de referencia · confirmar con el manual de marca',
       tipografias: [
         {
           uso: 'Titulares',
@@ -205,6 +204,111 @@ const casos = {
 
 // Portadas de respaldo para proyectos sin `portada` en proyectos.js (tarjetas anterior/siguiente y versión resumida).
 const P = 'img/proyectos';
+
+// Casos breves (hallazgo H18 del informe de optimización): proyectos que aún no tienen caso completo
+// pero sí piezas finales. Se muestran en 3 capítulos (marca, sistema visual y entregables) en lugar
+// del aviso "Caso en preparación". Los colores se tomaron de las piezas finales publicadas.
+const breves = {
+  'pekeko-kids': {
+    lede: 'Identidad visual para una marca de moda infantil: tierna, juguetona y fácil de reconocer.',
+    metaDescription:
+      'Pekeko Kids: identidad visual para una marca de moda infantil con un patrón de íconos dibujados a mano. Proyecto de Jhers Creative.',
+    ficha: [
+      { etiqueta: 'Cliente', valor: 'Pekeko Kids · Moda infantil' },
+      { etiqueta: 'Año', valor: '2024' },
+      { etiqueta: 'Categoría', valor: 'Identidad visual' },
+      { etiqueta: 'Servicios', valor: 'Logotipo, paleta, patrón gráfico y aplicaciones' },
+    ],
+    marca: {
+      titulo: 'Pekeko Kids viste a los más pequeños, y su identidad tenía que sentirse como un juego.',
+      texto:
+        'Creamos un sistema de trazos dibujados a mano —coronas, nubes, flores y ramitas— que convierte cada etiqueta y cada papel de envoltura en una pieza alegre, sin perder la calma de una paleta suave.',
+      claves: [
+        { etiqueta: 'Rubro', valor: 'Moda infantil' },
+        { etiqueta: 'Tono', valor: 'Tierno y juguetón' },
+        { etiqueta: 'Uso', valor: 'Etiquetas y empaques' },
+      ],
+      imagen: {
+        src: `${P}/pekeko-kids.jpg`,
+        width: 1400,
+        height: 933,
+        posicion: '48% 45%',
+        alt: 'Detalle de la etiqueta celeste de Pekeko Kids con su logotipo y el patrón de nubes y flores.',
+      },
+    },
+    sistema: {
+      etiqueta: 'Idea central',
+      titulo: 'Un mundo dibujado a mano, como los garabatos de un niño.',
+      texto:
+        'El logotipo usa letras redondeadas en minúscula y el patrón repite íconos de trazo libre. Juntos crean una marca cercana que funciona igual en una etiqueta que en un papel de regalo.',
+      decisiones: [
+        { etiqueta: 'Logotipo', valor: 'Minúsculas redondeadas con «KIDS» en pequeño' },
+        { etiqueta: 'Patrón', valor: 'Coronas, nubes, flores y ramitas a mano alzada' },
+        { etiqueta: 'Color', valor: 'Azul cielo, salvia y verde hoja sobre marfil' },
+      ],
+      paleta: [
+        { nombre: 'Azul cielo', hex: '#8D9DB6' },
+        { nombre: 'Salvia', hex: '#B1BFB0' },
+        { nombre: 'Verde hoja', hex: '#4A6144' },
+        { nombre: 'Marfil', hex: '#E6DDD4', borde: true },
+      ],
+    },
+    entregables: {
+      titulo: 'Una marca lista para acompañar cada prenda, desde la etiqueta hasta el empaque.',
+      lista: ['Logotipo', 'Paleta de color', 'Patrón de íconos dibujados a mano', 'Etiquetas para prendas', 'Papel de envoltura'],
+    },
+  },
+
+  margie: {
+    lede: 'Identidad visual para una marca de fundas para iPhone: personal, cálida y con un toque de cuidado.',
+    metaDescription:
+      'Margie: monograma e identidad visual para una marca de fundas para iPhone. Proyecto de Jhers Creative.',
+    ficha: [
+      { etiqueta: 'Cliente', valor: 'Margie · Fundas para iPhone' },
+      { etiqueta: 'Año', valor: '2024' },
+      { etiqueta: 'Categoría', valor: 'Identidad visual' },
+      { etiqueta: 'Servicios', valor: 'Monograma, símbolo y paleta de color' },
+    ],
+    marca: {
+      titulo: 'Margie vende fundas para iPhone, y su marca tenía que sentirse tan personal como una firma.',
+      texto:
+        'Diseñamos un monograma «Mg» de trazo continuo, como escrito a mano, con un pequeño escudo con corazón que cuenta lo que hace una funda: proteger lo que quieres.',
+      claves: [
+        { etiqueta: 'Rubro', valor: 'Fundas para iPhone' },
+        { etiqueta: 'Tono', valor: 'Cálido y cercano' },
+        { etiqueta: 'Uso', valor: 'Producto y redes' },
+      ],
+      imagen: {
+        src: `${P}/margie.jpg`,
+        width: 1800,
+        height: 852,
+        posicion: '50% 50%',
+        alt: 'Monograma «Mg» de Margie en coral sobre fondo durazno, con un escudo y un corazón dentro de la «g».',
+      },
+    },
+    sistema: {
+      etiqueta: 'Idea central',
+      titulo: 'Una firma que protege: el monograma se escribe de un solo trazo y guarda un corazón.',
+      texto:
+        'El trazo grueso y redondeado se lee bien en tamaños pequeños, desde el reverso de una funda hasta la foto de perfil en redes. El coral sobre durazno mantiene la marca cálida y alegre.',
+      decisiones: [
+        { etiqueta: 'Monograma', valor: '«Mg» caligráfico de trazo continuo' },
+        { etiqueta: 'Símbolo', valor: 'Escudo con corazón dentro de la «g»' },
+        { etiqueta: 'Color', valor: 'Coral sobre durazno' },
+      ],
+      paleta: [
+        { nombre: 'Coral', hex: '#FB817C' },
+        { nombre: 'Durazno', hex: '#FFE2C0', borde: true },
+      ],
+    },
+    entregables: {
+      titulo: 'Un monograma simple y reconocible, pensado para vivir en un objeto que se lleva todos los días.',
+      lista: ['Monograma «Mg»', 'Símbolo de escudo con corazón', 'Paleta de color'],
+    },
+  },
+};
+
+const getBreve = (slug) => breves[slug];
 const portadas = {
   'selected-works': { src: `${P}/selected-works.jpg`, width: 1800, height: 1012 },
   'pekeko-kids': { src: `${P}/pekeko-kids.jpg`, width: 1400, height: 933 },
@@ -227,5 +331,5 @@ function getPortada(proyecto) {
   return portadas[proyecto.slug] || null;
 }
 
-  Object.assign(window.JC, { casos, portadas, getCaso, getPortada });
+  Object.assign(window.JC, { casos, portadas, breves, getCaso, getBreve, getPortada });
 })();
