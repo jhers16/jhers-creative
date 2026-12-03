@@ -258,7 +258,13 @@
     isolation: isolate;
   }
   .proy-card > * { grid-area: 1 / 1; }
+  /* La portada va siempre al fondo. Al hacer hover, el zoom (transform) la subía a
+     una capa propia que se pintaba encima de la ficha: desaparecían el nombre y el
+     fondo navy, y solo quedaba el botón. Con z-index -1 (dentro del isolate de la
+     tarjeta) la ficha y el botón siempre quedan delante. */
   .proy-card__img {
+    position: relative;
+    z-index: -1;
     width: 100%;
     height: 100%;
     object-fit: cover;
