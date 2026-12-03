@@ -19,6 +19,17 @@ function initShowreel() {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let pausedByUser = false;
 
+  // Versión vertical en pantallas verticales: póster acorde y, si el navegador
+  // no entiende media="" en <source>, se elige el archivo correcto a mano.
+  if (matchMedia('(orientation: portrait)').matches) {
+    if (video.dataset.posterVertical) video.poster = video.dataset.posterVertical;
+    const vertical = video.querySelector('source[media]');
+    if (vertical && video.currentSrc && !video.currentSrc.includes('vertical')) {
+      video.src = vertical.src;
+      video.load();
+    }
+  }
+
   const render = () => {
     const playing = !video.paused;
     root.classList.toggle('is-playing', playing);
