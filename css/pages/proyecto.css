@@ -180,6 +180,8 @@
     @apply text-[22px] leading-[1.3] text-ink/70;
   }
   .pr-tipo__desc { @apply text-body-sm text-muted; }
+  /* Espécimen recortado de la lámina original (fuentes que no son web): sin deformar */
+  .pr-tipo__img { @apply block h-auto w-full rounded-[16px_0_16px_0]; }
 
   /* ---------- (04) Galería ---------- */
   .pr-galeria { @apply bg-ink text-white; }
@@ -455,6 +457,7 @@
       border-radius: 32px 0 32px 0;
     }
     .pr-tipo__aa { font-size: 112px; @apply shrink-0; }
+    .pr-tipo__img { @apply w-[44%] max-w-[260px] shrink-0; }
     .pr-tipo__info { @apply gap-2; }
     .pr-tipo__nombre { @apply text-h4; }
 
