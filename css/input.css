@@ -219,6 +219,11 @@
   .btn-accent { @apply bg-accent text-ink hover:bg-accent-300; }
   .btn-outline-light { @apply border-[1.5px] border-white/20 text-white hover:border-white/60; }
   .btn-outline-dark { @apply border-[1.5px] border-ink text-ink hover:bg-ink hover:text-white; }
+  /* H16: el ícono oscuro (<img> SVG) se perdía sobre el fondo tinta del hover → se invierte a claro.
+     Mismo criterio en foco por teclado para que la flecha nunca desaparezca. */
+  .btn-outline-dark img { transition: filter 0.2s var(--ease-out-soft); }
+  .btn-outline-dark:focus-visible img { filter: invert(1); }
+  @media (hover: hover) { .btn-outline-dark:hover img { filter: invert(1); } }
 
   /* Etiquetas de texto */
   .eyebrow { @apply font-display text-eyebrow font-semibold uppercase; }
