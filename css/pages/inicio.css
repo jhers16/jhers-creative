@@ -23,7 +23,8 @@
   .showreel {
     position: relative;
     overflow: hidden;
-    height: max(560px, calc(100svh - 72px));
+    /* Alto de la ventana; el mínimo bajo evita que en un celular horizontal el hero sea más alto que la pantalla */
+    height: max(320px, calc(100svh - 72px));
     background: var(--color-feature);
     border-radius: 6px 24px 6px 24px; /* tl tr br bl */
   }
@@ -126,10 +127,22 @@
   .brand-elements__eslabon { width: 27.62px; height: 17.81px; }
   .brand-elements__ese { width: 27.2px; height: 15.33px; }
 
+  /* Celular en horizontal (pantalla baja): barra en una sola fila para no tapar el video */
+  @media (orientation: landscape) and (max-height: 500px) and (max-width: 1023px) {
+    .showreel__bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 16px;
+    }
+    .showreel__scroll { display: none; }
+  }
+
   @media (min-width: 1024px) {
     .hero__inner { padding: 96px 12px 12px; }
     .showreel {
-      height: max(600px, calc(100svh - 108px));
+      height: max(420px, calc(100svh - 108px));
       border-radius: 8px 32px 8px 32px;
     }
     /* Desktop: botones primero y etiqueta al final, arriba a la derecha */
