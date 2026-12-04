@@ -103,15 +103,21 @@
       <section class="hero on-dark" aria-labelledby="hero-titulo">
         <div class="hero__inner">
           <div class="showreel" data-showreel>
-            <!-- Showreel con sonido: primero el logo animado de Jhers Creative tal cual, con su sonido original; luego
-                 9 marcas (logo + mockups) cortadas al ritmo de "Cat Walk" (Mixkit, licencia Stock Music Free).
-                 En pantallas verticales (móvil, tablet en vertical) se usa la versión 720×1280 para no recortar las marcas. -->
+            <!-- Showreel con sonido: primero el logo animado de Jhers Creative tal cual, con su sonido original; una
+                 cortina con los colores del estudio lo une con 9 marcas (logo + mockups) cortadas al ritmo de
+                 "Cat Walk" (Mixkit, licencia Stock Music Free).
+                 Responsivo: hay tres versiones con el mismo montaje (16:9, 4:5 y 9:16). El navegador elige una por la
+                 forma de la pantalla y js/modules/inicio-showreel.js la ajusta a la forma real del recuadro, también al
+                 girar el teléfono o cambiar el tamaño de la ventana, sin perder el punto de reproducción. -->
             <video class="showreel__video" autoplay muted loop playsinline preload="metadata"
               poster="img/inicio/showreel-marcas-poster.webp" width="1280" height="720"
-              aria-label="Showreel de Jhers Creative: el logo animado del estudio y luego logos y mockups de nueve marcas" data-showreel-video
-              data-poster-vertical="img/inicio/showreel-marcas-vertical-poster.webp">
-              <source src="img/inicio/showreel-marcas-vertical.mp4" type="video/mp4" media="(orientation: portrait)" />
-              <source src="img/inicio/showreel-marcas.mp4" type="video/mp4" />
+              aria-label="Showreel de Jhers Creative: el logo animado del estudio y luego logos y mockups de nueve marcas" data-showreel-video>
+              <source src="img/inicio/showreel-marcas-vertical.mp4" type="video/mp4" media="(max-aspect-ratio: 2/3)"
+                data-formato="v" data-poster="img/inicio/showreel-marcas-vertical-poster.webp" />
+              <source src="img/inicio/showreel-marcas-4x5.mp4" type="video/mp4" media="(max-aspect-ratio: 6/5)"
+                data-formato="m" data-poster="img/inicio/showreel-marcas-4x5-poster.webp" />
+              <source src="img/inicio/showreel-marcas.mp4" type="video/mp4"
+                data-formato="h" data-poster="img/inicio/showreel-marcas-poster.webp" />
               <img src="img/inicio/showreel-marcas-poster.webp" alt="Showreel de Jhers Creative" width="1280" height="720" />
             </video>
 
