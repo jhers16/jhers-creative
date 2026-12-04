@@ -53,29 +53,16 @@ function initShowreel() {
     video.autoplay = quiereReproducir();
     video.src = s.src;
     cargar(t);
-    // A veces el archivo nuevo no termina de cargar o queda quieto: se recarga desde el mismo
-    // punto (se vigila unos 10 s después del cambio, con dos recargas como máximo)
-    let recargas = 0;
-    let rondas = 0;
-    const vigilar = (antes) => setTimeout(() => {
-      if (formato !== f || recargas >= 2 || rondas >= 4) return;
-      rondas += 1;
-      const quieto = !video.paused && video.readyState > 0 && video.currentTime === antes;
-      if (video.readyState === 0 || quieto) {
-        recargas += 1;
-        cargar(video.currentTime || t);
-      }
-      vigilar(video.currentTime);
-    }, 2500);
-    vigilar(-1);
   };
   // Carga el archivo actual y vuelve al punto t (segundos) cuando ya se conoce su duración
   const cargar = (t) => {
+    video.preload = 'auto';
     video.load();
     video.addEventListener('loadedmetadata', () => {
       if (t > 0) video.currentTime = t;
-      if (quiereReproducir()) play();
     }, { once: true });
+    // Pedir la reproducción enseguida hace que el navegador empiece a descargar ya
+    if (quiereReproducir()) play();
   };
 
   const render = () => {
@@ -92,8 +79,8 @@ function initShowreel() {
   };
 
   // Si el navegador no deja seguir con sonido (p. ej. tras cambiar de versión), sigue en silencio
-  const play = () => video.play().catch(() => {
-    if (video.muted) return render();
+  const play = () => video.play().catch((e) => {
+    if (video.muted || e?.name !== 'NotAllowedError') return render();
     video.muted = true;
     return video.play().catch(() => {}).finally(render);
   });
@@ -150,7 +137,7 @@ function initShowreel() {
     let espera;
     new ResizeObserver(() => {
       clearTimeout(espera);
-      espera = setTimeout(aplicarFormato, 200);
+      espera = setTimeout(aplicarFormato, 400);
     }).observe(root);
   }
 
