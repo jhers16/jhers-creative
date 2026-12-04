@@ -48,14 +48,32 @@ function initShowreel() {
     video.poster = s.dataset.poster;
     // Primera vez: si el navegador ya eligió ese archivo por su media="", no se recarga
     if (primera && video.currentSrc && video.currentSrc === s.src) return;
-    const t = video.currentTime;
-    const seguia = quiereReproducir();
     reintentos = 0;
-    video.autoplay = seguia;
+    const t = video.currentTime;
+    video.autoplay = quiereReproducir();
     video.src = s.src;
+    cargar(t);
+    // A veces el archivo nuevo no termina de cargar o queda quieto: se recarga desde el mismo
+    // punto (se vigila unos 10 s después del cambio, con dos recargas como máximo)
+    let recargas = 0;
+    let rondas = 0;
+    const vigilar = (antes) => setTimeout(() => {
+      if (formato !== f || recargas >= 2 || rondas >= 4) return;
+      rondas += 1;
+      const quieto = !video.paused && video.readyState > 0 && video.currentTime === antes;
+      if (video.readyState === 0 || quieto) {
+        recargas += 1;
+        cargar(video.currentTime || t);
+      }
+      vigilar(video.currentTime);
+    }, 2500);
+    vigilar(-1);
+  };
+  // Carga el archivo actual y vuelve al punto t (segundos) cuando ya se conoce su duración
+  const cargar = (t) => {
     video.load();
     video.addEventListener('loadedmetadata', () => {
-      if (t) video.currentTime = t;
+      if (t > 0) video.currentTime = t;
       if (quiereReproducir()) play();
     }, { once: true });
   };
